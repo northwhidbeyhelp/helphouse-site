@@ -1,0 +1,26 @@
+---
+layout: default
+title: Staff and board
+nav: people
+---
+<div class="wrap section">
+  <h1>Staff and board</h1>
+  <div class="grid-2">
+    <section class="card">
+      <h2>Staff</h2>
+      <ul class="people">
+        {% for p in site.data.staff.people %}
+        <li><strong>{{ p.name }}</strong><span>{{ p.title }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section class="card">
+      <h2>{{ site.data.board.heading }}</h2>
+      <ul class="people">
+        {% for m in site.data.board.members %}
+        <li><strong>{{ m.name }}</strong>{% if m.role != "" %}<span>{{ m.role }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>

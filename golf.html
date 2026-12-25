@@ -1,0 +1,94 @@
+---
+layout: default
+title: Golf Fundraiser
+permalink: /golf/
+description: Register for the Help House Golf Fundraiser on July 9, 2027. Every dollar raised buys food for North Whidbey households.
+---
+{% assign g = site.data.golf %}
+{% assign tba = "To be announced" %}
+<section class="hero event-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Fundraiser</p>
+      <h1>{{ g.title }}</h1>
+      <p class="event-date">{{ g.date }}</p>
+      {% if g.note != "" %}<p class="event-note">{{ g.note }}</p>{% endif %}
+      <p class="lede">A day of golf that puts food on North Whidbey tables. All proceeds benefit the North Whidbey Help House community food bank.</p>
+      <p class="actions">
+        {% if g.registration_form_url != "" %}<a class="btn" href="{{ g.registration_form_url }}">Register your team</a>{% else %}<span class="btn btn-disabled" aria-disabled="true">Registration opens soon</span>{% endif %}
+        <a class="btn btn-ghost" href="#sponsor">Become a sponsor</a>
+      </p>
+    </div>
+    <div class="card">
+      <h2>Event details</h2>
+      <dl class="details">
+        <div><dt>Date</dt><dd>{{ g.date }}</dd></div>
+        <div><dt>Course</dt><dd>{% if g.course != "" %}{{ g.course }}{% if g.address != "" %}<br><span class="sub">{{ g.address }}</span>{% endif %}{% else %}{{ tba }}{% endif %}</dd></div>
+        <div><dt>Check-in</dt><dd>{% if g.check_in != "" %}{{ g.check_in }}{% else %}{{ tba }}{% endif %}</dd></div>
+        <div><dt>Start</dt><dd>{% if g.start_time != "" %}{{ g.start_time }}{% else %}{{ tba }}{% endif %}</dd></div>
+        <div><dt>Format</dt><dd>{% if g.format != "" %}{{ g.format }}{% else %}{{ tba }}{% endif %}</dd></div>
+        <div><dt>Included</dt><dd>{% if g.included != "" %}{{ g.included }}{% else %}{{ tba }}{% endif %}</dd></div>
+        <div><dt>Register by</dt><dd>{% if g.registration_deadline != "" %}{{ g.registration_deadline }}{% else %}{{ tba }}{% endif %}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<div class="wrap section grid-2">
+  <section class="card">
+    <h2>How to register</h2>
+    <ol class="steps">
+      <li><strong>Fill in the registration form</strong> with your team and contact details.{% if g.registration_form_url != "" %} <a href="{{ g.registration_form_url }}">Open the form</a>{% else %} The form opens soon.{% endif %}</li>
+      <li><strong>Pay online</strong> with the PayPal buttons under Registration fees, or mail a check payable to North Whidbey Help with "Golf" in the memo line.</li>
+      <li><strong>Watch for a confirmation</strong> email with your tee details before the event.</li>
+    </ol>
+    {% if g.team_limit != "" %}<p class="fine">Limited to {{ g.team_limit }} teams.</p>{% endif %}
+  </section>
+  <section class="card">
+    <h2>Registration fees</h2>
+    <ul class="price-list">
+      {% for p in g.prices %}
+      <li>
+        <span><strong>{{ p.label }}</strong>{% if p.amount != "" %}<br><span class="sub">${{ p.amount }}</span>{% else %}<br><span class="sub">Price to be announced</span>{% endif %}</span>
+        {% if p.amount != "" %}
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="give">
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="{{ site.data.settings.paypal_business }}">
+          <input type="hidden" name="item_name" value="Golf Fundraiser 2027: {{ p.label }}">
+          <input type="hidden" name="amount" value="{{ p.amount }}">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="no_shipping" value="1">
+          <input type="hidden" name="return" value="{{ site.url }}/thank-you/">
+          <button class="btn btn-small" type="submit">Pay with PayPal</button>
+        </form>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<section class="wrap section" id="sponsor">
+  <h2 class="section-title">Sponsor the tournament</h2>
+  <p class="lede">Businesses and families can support the tournament by sponsoring a hole or a prize. Sponsorship levels will be posted here.</p>
+  <ul class="price-list sponsor-list">
+    {% for s in g.sponsorships %}
+    <li>
+      <span><strong>{{ s.label }}</strong>{% if s.amount != "" %} <span class="sub">${{ s.amount }}</span>{% endif %}{% if s.description != "" %}<br><span class="sub">{{ s.description }}</span>{% endif %}{% if s.amount == "" %}<br><span class="sub">Details to be announced</span>{% endif %}</span>
+      {% if s.amount != "" %}
+      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="give">
+        <input type="hidden" name="cmd" value="_xclick">
+        <input type="hidden" name="business" value="{{ site.data.settings.paypal_business }}">
+        <input type="hidden" name="item_name" value="Golf Fundraiser 2027 sponsorship: {{ s.label }}">
+        <input type="hidden" name="amount" value="{{ s.amount }}">
+        <input type="hidden" name="currency_code" value="USD">
+        <input type="hidden" name="no_shipping" value="1">
+        <input type="hidden" name="return" value="{{ site.url }}/thank-you/">
+        <button class="btn btn-small" type="submit">Pay with PayPal</button>
+      </form>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <p>Questions about the tournament or sponsorship? {% if g.contact_name != "" %}Contact {{ g.contact_name }} at{% else %}Call{% endif %} {{ g.contact_phone }} or email {{ g.contact_email }}.</p>
+</section>

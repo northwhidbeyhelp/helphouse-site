@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/">
+      <img src="/assets/images/logo.svg" alt="North Whidbey Help House" width="184" height="70">
+      <small>Community food bank<br>since 1977</small>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/get-food/"{% if page.nav == "food" %} aria-current="page"{% endif %}>Get food</a></li>
+        <li><a href="/about/"{% if page.nav == "about" %} aria-current="page"{% endif %}>About</a></li>
+        <li><a href="/staff/"{% if page.nav == "people" %} aria-current="page"{% endif %}>Staff and board</a></li>
+        <li><a class="btn btn-small" href="/donate/"{% if page.nav == "donate" %} aria-current="page"{% endif %}>Donate</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

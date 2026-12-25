@@ -1,0 +1,22 @@
+{% assign s = site.data.settings %}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>{{ s.name }}</h2>
+      <p>{{ s.address_line1 }}<br>{{ s.address_line2 }}</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&query={{ s.address_line1 | url_encode }}%2C%20{{ s.address_line2 | url_encode }}">Map and directions</a></p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Phone <a href="tel:{{ s.phone | remove: '-' }}">{{ s.phone }}</a><br>Fax {{ s.fax }}</p>
+      <p><a href="mailto:{{ s.email }}">{{ s.email }}</a><br><a href="{{ s.facebook_url }}">Facebook</a></p>
+    </div>
+    <div>
+      <h2>Hours</h2>
+      {% include hours.html compact=true %}
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>{{ s.equal_opportunity }} {{ s.legal_name }} is a 501(c)(3) nonprofit organization.</p>
+  </div>
+</footer>

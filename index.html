@@ -1,0 +1,83 @@
+---
+layout: default
+description: Community food bank and food pantry serving Oak Harbor and North Whidbey Island since 1977. Hours, holiday baskets, and how to give.
+---
+{% assign s = site.data.settings %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Oak Harbor, Washington</p>
+      <h1>Food for North Whidbey neighbors, given with dignity.</h1>
+      <p class="lede">{{ s.tagline }}. Food boxes, food baskets, bakery and fresh produce, USDA commodities, and the North Whidbey Medical Help fund.</p>
+      <p class="actions">
+        <a class="btn" href="/get-food/">Get food</a>
+        <a class="btn btn-ghost" href="/donate/">Give</a>
+      </p>
+    </div>
+    <div class="card hours-card">
+      <h2>Office hours</h2>
+      {% include hours.html %}
+      <h3 class="closures-title">{{ site.data.closures.heading }}</h3>
+      <dl class="closures">
+        {% for c in site.data.closures.items %}
+        <div><dt>{{ c.name }}</dt><dd>{{ c.dates }}</dd></div>
+        {% endfor %}
+      </dl>
+      <p class="call">Questions? Call <a href="tel:{{ s.phone | remove: '-' }}">{{ s.phone }}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="needs" aria-labelledby="needs-title">
+  <div class="wrap needs-row">
+    <div class="needs-head">
+      <h2 id="needs-title">We especially need</h2>
+      <p>Drop off food any time we are open.</p>
+    </div>
+    <ul class="needs-list">
+      {% for w in site.data.wishlist.items %}<li>{{ w }}</li>{% endfor %}
+    </ul>
+    <a class="btn btn-light" href="/donate/">Other ways to give</a>
+  </div>
+</section>
+
+{% assign shown = site.data.announcements.items | where: "show", true %}
+{% if shown.size > 0 %}
+<section class="wrap section">
+  <h2 class="section-title">Announcements</h2>
+  <div class="grid-auto">
+    {% for a in shown %}
+    <article class="card notice">
+      <h3>{{ a.title }}</h3>
+      {{ a.body | markdownify }}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+
+<section class="wrap section photo-strip" aria-label="Photos">
+  <figure class="photo"><img src="/assets/images/photos/produce-boxes-wide.jpg" alt="Boxes of fresh oranges, apples, limes, berries and vegetables" loading="lazy"></figure>
+  <figure class="photo"><img src="/assets/images/photos/produce-stand.jpg" alt="Four Help House staff members in front of the produce stand" loading="lazy"></figure>
+  <figure class="photo"><img src="/assets/images/photos/van-wide.jpg" alt="The white Help House van with the North Whidbey Help House logo" loading="lazy"></figure>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="section-title">{{ site.data.stats.heading }}</h2>
+    <ul class="stats">
+      {% for st in site.data.stats.items %}
+      <li><strong>{{ st.value }}</strong><span>{{ st.label }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section mission">
+  <h2 class="section-title">Our mission</h2>
+  <p class="mission-lead">{{ s.mission }}</p>
+  <ul>
+    {% for m in s.mission_points %}<li>{{ m }}</li>{% endfor %}
+  </ul>
+</section>

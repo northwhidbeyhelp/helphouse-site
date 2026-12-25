@@ -1,0 +1,56 @@
+---
+layout: default
+title: Donate
+nav: donate
+description: Give online through PayPal, mail a check, or drop off food at North Whidbey Help House.
+---
+{% assign s = site.data.settings %}
+<div class="wrap page">
+  <section class="prose">
+    <h1>Give to Help House</h1>
+    <p>Every gift buys food for North Whidbey households. {{ s.legal_name }} is a 501(c)(3) nonprofit organization, and donations are tax-deductible to the extent allowed by law.</p>
+
+    <form class="card give" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+      <h2>Give online</h2>
+      <input type="hidden" name="cmd" value="_xclick">
+      <input type="hidden" name="charset" value="utf-8">
+      <input type="hidden" name="business" value="{{ s.paypal_business }}">
+      <input type="hidden" name="currency_code" value="USD">
+      <input type="hidden" name="no_shipping" value="1">
+      <input type="hidden" name="return" value="{{ site.url }}/thank-you/">
+      <fieldset>
+        <legend>Where should your gift go?</legend>
+        <label class="choice"><input type="radio" name="item_name" value="Donation to North Whidbey Help" checked> Where it is needed most</label>
+        <label class="choice"><input type="radio" name="item_name" value="Donation to North Whidbey Medical Help (NWMH)"> North Whidbey Medical Help fund</label>
+      </fieldset>
+      <label for="amount">Amount (USD, optional)</label>
+      <input id="amount" name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter amount">
+      <button class="btn" type="submit">Continue to PayPal</button>
+      <p class="fine">You will finish your gift securely on PayPal. You do not need a PayPal account to give by card.</p>
+    </form>
+
+    <h2>Mail a check</h2>
+    <p>Make checks payable to North Whidbey Help and mail them to {{ s.address_line1 }}, {{ s.address_line2 }}. For the Medical Help fund, write "NWMH" in the memo line.</p>
+
+    <h2>Give food</h2>
+    <div class="needs-card">
+      <p><strong>We especially need</strong></p>
+      <ul class="needs-list">
+        {% for w in site.data.wishlist.items %}<li>{{ w }}</li>{% endfor %}
+      </ul>
+      <p>Drop off food any time we are open.</p>
+    </div>
+    <p>We also welcome clean plastic and paper grocery bags and egg cartons.</p>
+  </section>
+  <aside class="page-side">
+    <figure class="photo"><img src="/assets/images/photos/alaska-usa-check-2021.jpg" alt="Help House staff accepting a $3,000 check from the Alaska USA Foundation" loading="lazy"></figure>
+    <div class="card">
+      <h2>{{ site.data.stats.heading }}</h2>
+      <ul class="stats stats-side">
+        {% for st in site.data.stats.items limit:4 %}
+        <li><strong>{{ st.value }}</strong><span>{{ st.label }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+</div>

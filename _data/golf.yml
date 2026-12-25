@@ -1,0 +1,29 @@
+# Golf fundraiser details. Leave a field as "" until it is decided;
+# the page shows "To be announced" for any blank field.
+title: Help House Charity Golf Tournament
+date: Friday, July 9, 2027
+# Shown at the top of the event page while details are provisional. Set to "" once confirmed.
+note: Details below are based on last year's tournament and will be confirmed.
+course: Deception Pass Golf Center
+address: Oak Harbor, WA
+check_in: Registration opens at 11:00 am
+start_time: 1:00 pm shotgun start
+format: Golf scramble
+included: Lunch and beverages, raffles, on-course contests and music
+registration_deadline: ""
+team_limit: ""
+# Paste the Microsoft Forms link here when the registration form is ready.
+registration_form_url: ""
+contact_name: ""
+contact_phone: 360-675-0681
+contact_email: info@northwhidbeyhelp.org
+# Prices: amount is in dollars with no $ sign. Leave amount "" until set.
+prices:
+  - label: Individual golfer
+    amount: "100"
+  - label: Foursome
+    amount: "400"
+sponsorships:
+  - label: Hole sponsor
+    amount: ""
+    description: ""

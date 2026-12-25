@@ -1,0 +1,14 @@
+{% assign h = site.data.hours %}
+<table class="hours{% if include.compact %} compact{% endif %}">
+  <caption class="visually-hidden">Office hours</caption>
+  <tbody>
+  {% for d in h.days %}
+    <tr data-day="{{ d.day }}"><th scope="row">{{ d.day }}</th><td>{{ d.hours }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% unless include.compact %}
+<ul class="notes">
+  {% for n in h.notes %}<li>{{ n }}</li>{% endfor %}
+</ul>
+{% endunless %}
