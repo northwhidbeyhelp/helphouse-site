@@ -1,26 +1,60 @@
 ---
 layout: default
-title: Staff and board
+title: Work with us
 nav: people
+permalink: /work-with-us/
 ---
+{% assign j = site.data.jobs %}{% assign pt = site.data.partners %}{% assign s = site.data.settings %}
 <div class="wrap section">
-  <h1>Staff and board</h1>
-  <div class="grid-2">
-    <section class="card">
-      <h2>Staff</h2>
+  <h1>Work with us</h1>
+  <div class="page">
+    <div class="prose">
+      <h2>Current openings</h2>
+      <p>{{ j.intro }}</p>
+      {% assign n = 0 %}{% for job in j.jobs %}{% if job.show %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+      {% if n == 0 %}<p>{{ j.none_text }}</p>{% endif %}
+      {% for job in j.jobs %}{% if job.show %}
+      <section class="card job">
+        <h3>{{ job.title }}</h3>
+        <p class="job-meta">{{ job.type }} · {{ job.hours }} · {{ job.pay }}</p>
+        <p>{{ job.summary }}</p>
+        {% if job.requirements != "" %}<p><strong>Requirements:</strong> {{ job.requirements }}</p>{% endif %}
+      </section>
+      {% endif %}{% endfor %}
+      {% if j.benefits != "" %}<p><strong>Benefits:</strong> {{ j.benefits }}</p>{% endif %}
+
+      <h2 id="apply">How to apply</h2>
+      <p>{{ j.apply }}</p>
+      <p><a class="btn" href="/assets/files/Help_House_Employment_Application.pdf" download>Download the Employment Application (PDF)</a></p>
+      <p>Email <a href="mailto:{{ s.email }}">{{ s.email }}</a> · Phone <a href="tel:{{ s.phone | remove: '-' }}">{{ s.phone }}</a></p>
+      <p class="small">{{ j.eeo }}</p>
+
+      <h2 id="partners">Community partners</h2>
+      <p>{{ pt.intro }}</p>
       <ul class="people">
-        {% for p in site.data.staff.people %}
-        <li><strong>{{ p.name }}</strong><span>{{ p.title }}</span></li>
-        {% endfor %}
+        {% for p in pt.partners %}{% if p.show %}
+        <li><strong>{{ p.name }}</strong><span>{{ p.description }}</span></li>
+        {% endif %}{% endfor %}
       </ul>
-    </section>
-    <section class="card">
-      <h2>{{ site.data.board.heading }}</h2>
-      <ul class="people">
-        {% for m in site.data.board.members %}
-        <li><strong>{{ m.name }}</strong>{% if m.role != "" %}<span>{{ m.role }}</span>{% endif %}</li>
-        {% endfor %}
-      </ul>
-    </section>
+      <p>{{ pt.become }}</p>
+    </div>
+    <aside class="page-side">
+      <div class="card">
+        <h2>Staff</h2>
+        <ul class="people">
+          {% for p in site.data.staff.people %}
+          <li><strong>{{ p.name }}</strong><span>{{ p.title }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="card">
+        <h2>{{ site.data.board.heading }}</h2>
+        <ul class="people">
+          {% for m in site.data.board.members %}
+          <li><strong>{{ m.name }}</strong>{% if m.role != "" %}<span>{{ m.role }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
   </div>
 </div>
