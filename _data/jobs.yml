@@ -1,0 +1,20 @@
+intro: Help House hires staff for the front desk, the warehouse and food pickups. Current openings are listed below. When no positions are open, you are welcome to leave an application on file.
+none_text: There are no openings right now. You may still send an application and we will keep it on file.
+jobs:
+  - show: true
+    title: Procurement Specialist (Driver)
+    type: Full-time
+    hours: Monday to Friday, 7:00 am to 3:00 pm
+    pay: From $18.00 an hour
+    summary: Drive the Help House van to collect donated and ordered food from local stores, the commodity center in Sedro-Woolley and the NAS Whidbey Commissary; run the produce stand; keep the van maintained.
+    requirements: At least 26 years old (vehicle insurance requirement), valid Washington driver's license and a clean driving abstract, eligible for base access, able to lift up to 45 pounds.
+  - show: true
+    title: Administrator
+    type: Part-time
+    hours: Monday to Friday, 8:00 am to noon
+    pay: $18.00 an hour
+    summary: Staff the front desk. Client intake and data entry, phones, receiving donations, daily statistics and volunteer sign-in.
+    requirements: One year of customer service, reception or social services experience; word processing and spreadsheet skills.
+benefits: Paid holidays, paid sick leave and paid vacation after the first year.
+apply: Download the Employment Application, or pick one up at the front desk. Return it to Help House at 1091 SE Hathaway Street or by email. A resume may be attached but does not replace the application. Positions are open until filled.
+eeo: North Whidbey Help is an equal opportunity employer. If you need an accommodation to apply or to interview, tell the Executive Director.

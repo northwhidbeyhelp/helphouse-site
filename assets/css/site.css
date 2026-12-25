@@ -193,3 +193,8 @@ nav a.btn[aria-current="page"] { border-bottom: 2px solid var(--accent-dark); }
 @media print {
   .site-header nav, .actions, .band, .site-footer { display: none; }
 }
+
+.card.job { margin: 0 0 16px; }
+.card.job h3 { margin-top: 0; }
+.job-meta { color: var(--muted); margin-top: -4px; }
+.small { font-size: .9rem; color: var(--muted); }

@@ -15,7 +15,6 @@ Help House serves North Whidbey households from our building at 1091 SE Hathaway
 - Bakery items and fresh produce
 - USDA TEFAP commodities
 - Holiday baskets at Thanksgiving and Christmas (sign-up dates are posted on the home page)
-- The North Whidbey Medical Help fund for 98277 residents
 
 ## Holiday baskets
 

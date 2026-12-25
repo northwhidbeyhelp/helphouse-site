@@ -16,7 +16,7 @@ team_limit: ""
 registration_form_url: ""
 contact_name: ""
 contact_phone: 360-675-0681
-contact_email: info@northwhidbeyhelp.org
+contact_email: administration@northwhidbeyhelp.org
 # Prices: amount is in dollars with no $ sign. Leave amount "" until set.
 prices:
   - label: Individual golfer

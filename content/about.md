@@ -13,12 +13,6 @@ Help House is both a food pantry and a food bank. As a pantry, we serve househol
 
 Food comes from Food Lifeline, USDA commodities, daily grocery rescue pickups from local stores, community food drives, and purchases.
 
-## North Whidbey Medical Help fund
-
-North Whidbey Medical Help is a donor-driven fund administered by Help House. It assists people in the 98277 zip code with short-term costs for medical and dental needs, such as prescription co-pays and limited dental costs. The fund will exist only until the money is gone, so assistance is currently limited to $500 a year.
-
-For more information, call us during office hours at 360-675-0681.
-
 ## Volunteer
 
 Volunteers pack baskets, sort donations, and help at the produce stand. Call us during office hours to ask about volunteering.
