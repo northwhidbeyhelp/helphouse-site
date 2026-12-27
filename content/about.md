@@ -15,4 +15,4 @@ Food comes from Food Lifeline, USDA commodities, daily grocery rescue pickups fr
 
 ## Volunteer
 
-Volunteers pack baskets, sort donations, and help at the produce stand. Call us during office hours to ask about volunteering.
+Volunteers pack baskets, sort donations and help at the produce stand. They also attend events, help maintain the property, help organize and transfer goods, and sometimes do administrative work. We are not taking new volunteers right now. We are building our volunteer program and will post an update on the [Work with us](/work-with-us/#volunteer) page when we are.
