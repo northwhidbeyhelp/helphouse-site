@@ -27,7 +27,7 @@ permalink: /work-with-us/
       <p>{{ j.apply }}</p>
       <p><a class="btn" href="/assets/files/Help_House_Employment_Application.pdf">Download the Employment Application (PDF)</a></p>
       <p>Email the completed application to <a href="mailto:{{ s.email }}">{{ s.email }}</a></p>
-      <p class="small">{{ j.eeo }}</p>
+      {% if j.eeo != "" %}<p class="small">{{ j.eeo }}</p>{% endif %}
 
       <h2 id="partners">Community partners</h2>
       <p>{{ pt.intro }}</p>
