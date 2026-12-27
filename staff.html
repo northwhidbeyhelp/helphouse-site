@@ -10,7 +10,7 @@ permalink: /work-with-us/
   <div class="page">
     <div class="prose">
       <h2>Current openings</h2>
-      <p>{{ j.intro }}</p>
+      {% if j.intro != "" %}<p>{{ j.intro }}</p>{% endif %}
       {% assign n = 0 %}{% for job in j.jobs %}{% if job.show %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
       {% if n == 0 %}<p>{{ j.none_text }}</p>{% endif %}
       {% for job in j.jobs %}{% if job.show %}
@@ -25,7 +25,6 @@ permalink: /work-with-us/
 
       <h2 id="apply">How to apply</h2>
       <p>{{ j.apply }}</p>
-      <p><a class="btn" href="/assets/files/Help_House_Employment_Application.pdf" download>Download the Employment Application (PDF)</a></p>
       <p>Email <a href="mailto:{{ s.email }}">{{ s.email }}</a> · Phone <a href="tel:{{ s.phone | remove: '-' }}">{{ s.phone }}</a></p>
       <p class="small">{{ j.eeo }}</p>
 
@@ -38,23 +37,5 @@ permalink: /work-with-us/
       </ul>
       <p>{{ pt.become }}</p>
     </div>
-    <aside class="page-side">
-      <div class="card">
-        <h2>Staff</h2>
-        <ul class="people">
-          {% for p in site.data.staff.people %}
-          <li><strong>{{ p.name }}</strong><span>{{ p.title }}</span></li>
-          {% endfor %}
-        </ul>
-      </div>
-      <div class="card">
-        <h2>{{ site.data.board.heading }}</h2>
-        <ul class="people">
-          {% for m in site.data.board.members %}
-          <li><strong>{{ m.name }}</strong>{% if m.role != "" %}<span>{{ m.role }}</span>{% endif %}</li>
-          {% endfor %}
-        </ul>
-      </div>
-    </aside>
   </div>
 </div>
