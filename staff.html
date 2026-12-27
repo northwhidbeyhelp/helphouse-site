@@ -9,6 +9,15 @@ permalink: /work-with-us/
   <h1>Work with us</h1>
   <div class="page">
     <div class="prose">
+      <h2 id="partners">Community partners</h2>
+      <p>{{ pt.intro }}</p>
+      <ul class="people">
+        {% for p in pt.partners %}{% if p.show %}
+        <li><strong>{{ p.name }}</strong><span>{{ p.description }}</span></li>
+        {% endif %}{% endfor %}
+      </ul>
+      <p>{{ pt.become }}</p>
+
       <h2>Current openings</h2>
       {% if j.intro != "" %}<p>{{ j.intro }}</p>{% endif %}
       {% assign n = 0 %}{% for job in j.jobs %}{% if job.show %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
@@ -28,15 +37,6 @@ permalink: /work-with-us/
       <p><a class="btn" href="/assets/files/Help_House_Employment_Application.pdf">Download the Employment Application (PDF)</a></p>
       <p>Email the completed application to <a href="mailto:{{ s.email }}">{{ s.email }}</a></p>
       {% if j.eeo != "" %}<p class="small">{{ j.eeo }}</p>{% endif %}
-
-      <h2 id="partners">Community partners</h2>
-      <p>{{ pt.intro }}</p>
-      <ul class="people">
-        {% for p in pt.partners %}{% if p.show %}
-        <li><strong>{{ p.name }}</strong><span>{{ p.description }}</span></li>
-        {% endif %}{% endfor %}
-      </ul>
-      <p>{{ pt.become }}</p>
     </div>
   </div>
 </div>
