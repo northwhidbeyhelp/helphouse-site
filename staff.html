@@ -7,21 +7,32 @@ permalink: /work-with-us/
 {% assign j = site.data.jobs %}{% assign pt = site.data.partners %}{% assign s = site.data.settings %}
 <div class="wrap section">
   <h1>Work with us</h1>
-  <div class="page">
-    <div class="prose">
+  <div class="prose" style="max-width:none; padding-top:48px; padding-bottom:56px">
+    <div>
       <h2 id="partners">Community partners</h2>
       <p>{{ pt.intro }}</p>
-      <ul class="people">
-        {% for p in pt.partners %}{% if p.show %}
-        <li><strong>{{ p.name }}</strong><span>{{ p.description }}</span></li>
-        {% endif %}{% endfor %}
-      </ul>
+      {% assign shown = pt.partners | where_exp: "p", "p.show" %}{% assign half = shown.size | plus: 1 | divided_by: 2 %}
+      <div class="grid-2" style="column-gap:48px; row-gap:0">
+        <ul class="people">
+          {% for p in shown limit: half %}<li><strong style="flex:0 0 40%">{{ p.name }}</strong><span>{{ p.description }}</span></li>
+          {% endfor %}
+        </ul>
+        <ul class="people">
+          {% for p in shown offset: half %}<li><strong style="flex:0 0 40%">{{ p.name }}</strong><span>{{ p.description }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
       <p>{{ pt.become }}</p>
+
+      <h2 id="volunteer">Volunteer opportunities</h2>
+      <p>Volunteers pack baskets, sort donations and help at the produce stand. They also attend events, help maintain the property, help organize and transfer goods, and sometimes do administrative work.</p>
+      <p>We are not taking new volunteers right now. We are building our volunteer program and will update this section when we are.</p>
 
       <h2>Current openings</h2>
       {% if j.intro != "" %}<p>{{ j.intro }}</p>{% endif %}
       {% assign n = 0 %}{% for job in j.jobs %}{% if job.show %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
       {% if n == 0 %}<p>{{ j.none_text }}</p>{% endif %}
+      <div class="grid-2">
       {% for job in j.jobs %}{% if job.show %}
       <section class="card job">
         <h3>{{ job.title }}</h3>
@@ -30,6 +41,7 @@ permalink: /work-with-us/
         {% if job.requirements != "" %}<p><strong>Requirements:</strong> {{ job.requirements }}</p>{% endif %}
       </section>
       {% endif %}{% endfor %}
+      </div>
       {% if j.benefits != "" %}<p><strong>Benefits:</strong> {{ j.benefits }}</p>{% endif %}
 
       <h2 id="apply">How to apply</h2>
