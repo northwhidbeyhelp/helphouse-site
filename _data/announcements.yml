@@ -1,8 +1,14 @@
 items:
+  - title: Holiday closures
+    show: true
+    body: |-
+      Help House is closed Monday, December 28, Thursday, December 31 and Friday, January 1.
+
+      We are open regular hours on the other weekdays.
   - title: Charity Golf Tournament, Friday, July 9, 2027
     show: true
     body: |-
-      Save the date for the Help House Charity Golf Tournament at Deception Pass Golf Center. All proceeds benefit the food bank.
+      Save the date for the Help House Charity Golf Tournament at Deception Pass Golf Center. All proceeds benefit the food pantry.
 
       [Details and registration](/golf/)
   - title: Bags and egg cartons wanted
