@@ -28,7 +28,7 @@ permalink: /work-with-us/
       <p>Volunteers pack baskets, sort donations and help at the produce stand. They also attend events, help maintain the property, help organize and transfer goods, and sometimes do administrative work.</p>
       <p>We are not taking new volunteers right now. We are building our volunteer program and will update this section when we are.</p>
 
-      <h2>Current openings</h2>
+      <h2 id="openings">Current staff openings</h2>
       {% if j.intro != "" %}<p>{{ j.intro }}</p>{% endif %}
       {% assign n = 0 %}{% for job in j.jobs %}{% if job.show %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
       {% if n == 0 %}<p>{{ j.none_text }}</p>{% endif %}
