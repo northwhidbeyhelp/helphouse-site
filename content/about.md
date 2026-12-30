@@ -5,9 +5,9 @@ nav: about
 permalink: /about/
 show_mission: true
 ---
-North Whidbey Help House was incorporated in 1977 as a stand-alone food bank serving Oak Harbor and North Whidbey Island.
+North Whidbey Help House was incorporated in 1977 as a stand-alone food pantry serving Oak Harbor and North Whidbey Island.
 
-Help House is both a food pantry and a food bank. As a pantry, we serve households directly at our Oak Harbor building. As a food bank, we receive and distribute food for the region: we administer the state Emergency Food Assistance Program (EFAP) for North Whidbey and distribute USDA TEFAP commodities at our Oak Harbor and Coupeville sites.
+Help House is a food pantry. We serve households directly at our Oak Harbor building. We also administer the state Emergency Food Assistance Program (EFAP) for North Whidbey and distribute USDA TEFAP commodities at our Oak Harbor and Coupeville sites.
 
 <figure class="photo photo-right"><img src="/assets/images/photos/sign-45th.jpg" alt="The North Whidbey Help House sign with gold 45 balloons" loading="lazy"></figure>
 

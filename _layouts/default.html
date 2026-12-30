@@ -21,7 +21,14 @@
     var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
     var today = days[new Date().getDay()];
     document.querySelectorAll("[data-day]").forEach(function (row) {
-      if (row.getAttribute("data-day") === today) { row.classList.add("today"); }
+      var t = new Date().getDay();
+      var hit = row.getAttribute("data-day").split(",").some(function (part) {
+        var r = part.trim().split("-").map(function (d) { return days.indexOf(d.trim()); });
+        if (r.indexOf(-1) !== -1) { return false; }
+        if (r.length === 1) { return r[0] === t; }
+        return r[0] <= r[1] ? (t >= r[0] && t <= r[1]) : (t >= r[0] || t <= r[1]);
+      });
+      if (hit) { row.classList.add("today"); }
     });
   })();
 </script>

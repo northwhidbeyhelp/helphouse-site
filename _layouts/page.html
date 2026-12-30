@@ -10,6 +10,12 @@ layout: default
     <div class="card">
       <h2>Office hours</h2>
       {% include hours.html %}
+      <h3 class="closures-title">{{ site.data.closures.heading }}</h3>
+      <dl class="closures">
+        {% for c in site.data.closures.items %}
+        <div><dt>{{ c.name }}</dt><dd>{{ c.dates }}</dd></div>
+        {% endfor %}
+      </dl>
     </div>
     {% if page.show_mission %}
     <div class="card">

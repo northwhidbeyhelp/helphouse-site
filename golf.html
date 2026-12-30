@@ -13,7 +13,7 @@ description: Register for the Help House Golf Fundraiser on July 9, 2027. Every 
       <h1>{{ g.title }}</h1>
       <p class="event-date">{{ g.date }}</p>
       {% if g.note != "" %}<p class="event-note">{{ g.note }}</p>{% endif %}
-      <p class="lede">A day of golf that puts food on North Whidbey tables. All proceeds benefit the North Whidbey Help House community food bank.</p>
+      <p class="lede">A day of golf that puts food on North Whidbey tables. All proceeds benefit the North Whidbey Help House community food pantry.</p>
       <p class="actions">
         {% if g.registration_form_url != "" %}<a class="btn" href="{{ g.registration_form_url }}">Register your team</a>{% else %}<span class="btn btn-disabled" aria-disabled="true">Registration opens soon</span>{% endif %}
         <a class="btn btn-ghost" href="#sponsor">Become a sponsor</a>
